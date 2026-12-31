@@ -53,9 +53,9 @@ Final analysed sample: 19 SSD, 21 HC (N = 40, ~11,940 trials).
 Outputs
 -------
   data/raw.pkl          : full dataframe including X/Y arrays
-  data/raw_flat.csv     : same without X/Y columns (for inspection)
+  data/raw_flat.csv     : same without X/Y columns (for inspection) """
 
-------------------------------------------------------------------
+
 import json        # to read the trajectory files 
 import numpy as np # to turn trajectory lists into arrays 
 import pandas as pd # for tabular datafram
