@@ -2,10 +2,10 @@
 import numpy as np
 import pandas as pd
 from pathlib import Path
-from scipy.stats import median_abs_deviation #builds per participant outlier fences
+from scipy.stats import median_abs_deviation
 
 # ── Configuration ─────────────────────────────────────────────────────────────
-IN_PATH  = Path("data/raw.pkl")#uses pickle computed in load as input
+IN_PATH  = Path("data/raw.pkl")
 OUT_DIR  = Path("data")
 
 # Hard RT limits — outer bounds from Rouy et al. (2023).
@@ -20,13 +20,13 @@ RT_HARD_MAX  = 6.000   # seconds
 TAU_HARD_MIN = 0.050   # seconds
 TAU_HARD_MAX = 10.000  # seconds
 
-# MAD - median absolute deviation. fence multiplier. k=3 recommended for psychological RT data
+# MAD fence multiplier. k=3 recommended for psychological RT data
 # (Leys et al., 2013): retains ~99.3% of data under normality.
 MAD_K = 2.5
 
 # Minimum valid trials needed to estimate a per-participant fence.
 # Below this, fence collapses to hard limits only.
-MIN_TRIALS_FOR_FENCE = 10 #citation?
+MIN_TRIALS_FOR_FENCE = 10
 
 
 # ── Log-MAD fence ─────────────────────────────────────────────────────────────
@@ -36,8 +36,6 @@ def compute_log_mad_fence(values: pd.Series,
                           k: float = MAD_K,
                           min_n: int = MIN_TRIALS_FOR_FENCE
                           ) -> tuple[float, float]:
-   #defines a resusable function that takes a series of values plus hard bounds and returns a tuple
-   #-  defining the acceptable range per participant. 
     """
     Per-participant outlier fence using MAD on log-transformed values,
     intersected with hard outer limits.
